@@ -43,7 +43,25 @@ header.innerHTML = `
     <a href="${isLoggedIn ? 'profile' : 'login'}.html" aria-label="${isLoggedIn ? 'Кабинет' : 'Войти'}">
       ${icon('person')}<span>${isLoggedIn ? 'Кабинет' : 'Войти'}</span>
     </a>
-  </nav>`
+  </nav>
+  <details class="theme">
+    <summary aria-label="Тема оформления" title="Тема оформления"></summary>
+    <fieldset class="paper-panel">
+      <legend>Тема оформления</legend>
+      <label><input type="radio" name="theme" value="system"> Как в системе</label>
+      <label><input type="radio" name="theme" value="light"> Светлая</label>
+      <label><input type="radio" name="theme" value="dark"> Тёмная</label>
+    </fieldset>
+  </details>`
+
+const themeMenu = header.querySelector('.theme')
+themeMenu.addEventListener('change', event => {
+  const value = event.target.value
+  if (value === 'system') localStorage.removeItem('theme')
+  else localStorage.setItem('theme', value)
+  applyTheme()
+})
+applyTheme()
 
 for (const link of header.querySelectorAll('nav a')) {
   if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page')

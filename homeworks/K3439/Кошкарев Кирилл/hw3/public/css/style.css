@@ -160,6 +160,22 @@ nav a { gap: .55em; min-height: 44px; }
   width: 330px;
   font-size: 17px;
 }
+.theme { margin-left: 1.5vw; }
+.theme summary { width: 40px; height: 44px; justify-content: center; }
+.theme summary::before {
+  content: '';
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  forced-color-adjust: none;
+}
+.theme .paper-panel { left: auto; right: 0; width: 225px; padding: 1em; }
+.theme legend { font-size: 1em; font-weight: 600; }
+.theme label { display: flex; align-items: center; gap: .6em; min-height: 40px; cursor: pointer; }
+.theme input { width: 1em; height: 1em; accent-color: var(--red); }
+.theme label:has(:checked) { color: var(--red); }
 .hero {
   position: relative;
   margin: 0 calc(-1 * var(--margin)) 1vw;
@@ -247,6 +263,7 @@ nav a { gap: .55em; min-height: 44px; }
 .layouts { border-left: 1px solid; padding-left: 1em; gap: 1.3em; }
 .layouts button { line-height: 1; padding: .16em; }
 .layouts .icon { width: 1.2em; height: 1.2em; }
+.layouts button[aria-pressed=false] { filter: var(--icon-filter); }
 .layouts button[aria-pressed=true], .station .icon, .save[aria-pressed=true] img {
   filter: var(--accent-filter);
 }
@@ -305,7 +322,9 @@ nav a { gap: .55em; min-height: 44px; }
   nav { gap: .25rem; }
   nav a { justify-content: center; width: 40px; }
   nav .icon { width: 23px; height: 23px; }
-  .logo { width: min(45vw, 180px); }
+  .theme { margin-left: .25rem; }
+  .theme summary::before { width: 20px; height: 20px; }
+  .logo { width: min(100vw - 210px, 180px); }
   .filters { grid-template-columns: 1fr 1fr; gap: 0; }
   .filters > label, .budget summary { padding: .75em .55em; gap: .45em; }
   .filters > label:first-child { padding-left: 0; }
