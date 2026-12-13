@@ -1,18 +1,21 @@
-if (!user) {
-  const flat = getFlat(params.get('id'))
-  location.replace(loginLink('messages.html' + (flat ? '?id=' + flat.id : '')))
+const requestedId = params.get('id')
+
+if (!isLoggedIn) {
+  const target = /^[a-z-]+$/.test(requestedId || '') ? '?id=' + requestedId : ''
+  location.replace(loginLink('messages.html' + target))
 } else {
-  const key = 'chats:' + user
-  const examples = {
-    bolshoy: [
-      {text: 'Илья, куда передавать показания счётчиков?', mine: true},
-      {text: 'Можно присылать фото сюда до 25-го числа.'}
-    ],
-    mansarda: [{text: 'Спасибо, ключи получил. Залог вернул на карту.'}],
-    room: [{text: 'Жду вас в субботу в полдень, чтобы принять комнату.'}]
+  loadPage(showMessages)
+}
+
+async function showMessages() {
+  const [flats, messages] = await Promise.all([api('flats'), api('messages')])
+  const getFlat = id => flats.find(item => item.id === id)
+  const chats = {}
+  for (const message of messages) {
+    chats[message.flatId] ??= []
+    chats[message.flatId].push(message)
   }
-  const chats = JSON.parse(localStorage.getItem(key)) || (user === 'demo' ? examples : {})
-  const flat = getFlat(params.get('id')) || getFlat(Object.keys(chats)[0])
+  const flat = getFlat(requestedId) || getFlat(Object.keys(chats)[0])
   const sidebar = document.querySelector('#chats')
 
   if (!flat) {
@@ -44,17 +47,24 @@ if (!user) {
 
     chats[flat.id].forEach(appendMessage)
     const compose = document.querySelector('#compose')
-    compose.onsubmit = event => {
+    compose.onsubmit = async event => {
       event.preventDefault()
       const input = compose.elements.message
       const text = input.value.trim()
       if (!text) return
-      const message = {text, mine: true}
-      chats[flat.id].push(message)
-      localStorage.setItem(key, JSON.stringify(chats))
-      appendMessage(message)
-      compose.reset()
-      input.focus()
+      const send = compose.querySelector('button')
+      send.disabled = input.disabled = true
+      try {
+        const message = await api('messages', 'POST', {flatId: flat.id, text})
+        appendMessage(message)
+        compose.reset()
+        document.querySelector('#api-error')?.remove()
+      } catch (error) {
+        showError(error)
+      } finally {
+        send.disabled = input.disabled = false
+        input.focus()
+      }
     }
   }
 }

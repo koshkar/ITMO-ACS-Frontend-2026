@@ -1,23 +1,19 @@
-if (!user) {
+if (!isLoggedIn) {
   location.replace(loginLink('profile.html'))
 } else {
-  const demo = user === 'demo'
-  const name = demo ? 'Алексей · Демо-профиль' :
-    JSON.parse(localStorage.getItem('account:' + user)).name + ' · ' + user
-  document.querySelector('#identity').textContent = name
+  loadPage(showProfile)
+}
+
+async function showProfile() {
+  const [user, flats, rentals] = await Promise.all([api('me'), api('flats'), api('rentals')])
+  document.querySelector('#identity').textContent = user.name + ' · ' + user.email
   document.querySelector('#leave').onclick = () => {
-    sessionStorage.removeItem('user')
+    sessionStorage.removeItem('accessToken')
     location.replace('index.html')
   }
 
-  const rentals = demo ? [
-    {id: 'bolshoy', dates: '01.09.2026 — 31.08.2027', active: true},
-    {id: 'mansarda', dates: '01.02.2026 — 31.08.2026', active: false},
-    {id: 'room', dates: '01.09.2025 — 31.01.2026', active: false}
-  ] : []
-
   function rentalRow(rental) {
-    const flat = getFlat(rental.id)
+    const flat = flats.find(item => item.id === rental.flatId)
     return `<article class="rental">
       <a href="flat.html?id=${flat.id}"><img src="images/${flat.id}.webp" alt="${flat.alt}"></a>
       <div>

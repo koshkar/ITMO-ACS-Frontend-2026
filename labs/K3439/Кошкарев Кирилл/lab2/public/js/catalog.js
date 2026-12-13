@@ -1,7 +1,7 @@
 const results = document.querySelector('#results')
 const form = document.querySelector('.filters')
 
-function showFavorites() {
+function showFavorites(flats) {
   const saved = flats.filter(flat => favorites.has(flat.id))
   results.innerHTML = saved.map(card).join('') || `
     <div class="empty">
@@ -10,13 +10,16 @@ function showFavorites() {
     </div>`
 }
 
-if (form) initCatalog()
-else {
-  showFavorites()
-  document.addEventListener('favoriteschange', showFavorites)
-}
+loadPage(async () => {
+  const [flats] = await Promise.all([api('flats'), loadFavorites()])
+  if (form) initCatalog(flats)
+  else {
+    showFavorites(flats)
+    document.addEventListener('favoriteschange', () => showFavorites(flats))
+  }
+})
 
-function initCatalog() {
+function initCatalog(flats) {
   const {place, type, min, max} = form.elements
   const sort = document.querySelector('#sort')
   const reset = document.querySelector('#reset')

@@ -1,9 +1,17 @@
-const flat = getFlat(params.get('id'))
-const property = document.querySelector('#property')
-
-if (!flat) {
-  property.innerHTML = '<h1 class="page-title">Объявление не найдено</h1>'
-} else {
+loadPage(async () => {
+  const id = params.get('id')
+  const property = document.querySelector('#property')
+  let flat
+  try {
+    if (/^[a-z-]+$/.test(id || '')) flat = await api('flats/' + id)
+  } catch (error) {
+    if (error.status !== 404) throw error
+  }
+  if (!flat) {
+    property.innerHTML = '<h1 class="page-title">Объявление не найдено</h1>'
+    return
+  }
+  await loadFavorites()
   document.title = flat.address + ' — Жилфонд'
   property.innerHTML = `
     <div class="col-lg-7">
@@ -54,4 +62,4 @@ if (!flat) {
       document.querySelector('#position').textContent = second ? '2 / 2' : '1 / 2'
     }
   }
-}
+})

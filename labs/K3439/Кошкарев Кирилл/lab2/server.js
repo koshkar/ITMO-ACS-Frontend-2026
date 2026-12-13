@@ -86,7 +86,7 @@ function scopeToUser(req, res, next) {
 if (require.main === module) {
   const file = path.join(__dirname, 'db.json')
   if (!fs.existsSync(file)) fs.copyFileSync(path.join(__dirname, 'seed.json'), file)
-  const port = Number(process.env.PORT || 3000)
+  const port = Number(process.env.PORT || 5174)
   createServer(file).listen(port, '127.0.0.1', () => {
     console.log('Жилфонд — http://127.0.0.1:' + port)
   })

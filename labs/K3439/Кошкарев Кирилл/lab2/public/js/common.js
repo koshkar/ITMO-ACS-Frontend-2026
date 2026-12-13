@@ -1,7 +1,18 @@
 const params = new URLSearchParams(location.search)
-const user = sessionStorage.getItem('user')
-const favoritesKey = 'favorites:' + (user || 'guest')
-const favorites = new Set(JSON.parse(localStorage.getItem(favoritesKey) || '[]'))
+const favorites = new Set()
+
+function price(amount) {
+  return amount.toLocaleString('ru-RU') + ' ₽'
+}
+
+function guestFavorites() {
+  return JSON.parse(localStorage.getItem('guestFavorites') || '[]')
+}
+
+async function loadFavorites() {
+  const ids = isLoggedIn ? (await api('favorites')).map(item => item.flatId) : guestFavorites()
+  for (const id of ids) favorites.add(id)
+}
 
 function icon(name) {
   return `<img class="icon" src="icons/${name}.svg" alt="">`
@@ -13,7 +24,7 @@ function loginLink(target) {
 
 function nextPage() {
   const target = params.get('next')
-  if (/^(messages|profile|flat|favorites|index)\.html(\?[\w=&-]+)?$/.test(target)) {
+  if (/^(messages|profile|flat|favorites|index)\.html(\?[^#]*)?$/.test(target)) {
     return target
   }
   return 'profile.html'
@@ -30,8 +41,8 @@ header.innerHTML = `
   <nav aria-label="Основное меню">
     <a href="favorites.html" aria-label="Избранное">${icon('heart')}<span>Избранное</span></a>
     <a href="messages.html" aria-label="Сообщения">${icon('chat-dots')}<span>Сообщения</span></a>
-    <a href="${user ? 'profile' : 'login'}.html" aria-label="${user ? 'Кабинет' : 'Войти'}">
-      ${icon('person')}<span>${user ? 'Кабинет' : 'Войти'}</span>
+    <a href="${isLoggedIn ? 'profile' : 'login'}.html" aria-label="${isLoggedIn ? 'Кабинет' : 'Войти'}">
+      ${icon('person')}<span>${isLoggedIn ? 'Кабинет' : 'Войти'}</span>
     </a>
   </nav>`
 
@@ -57,15 +68,28 @@ function favoriteButton(flat) {
   </button>`
 }
 
-document.addEventListener('click', event => {
+document.addEventListener('click', async event => {
   const button = event.target.closest('.save')
   if (!button) return
-  const id = button.dataset.flat
-  if (favorites.has(id)) favorites.delete(id)
-  else favorites.add(id)
-  localStorage.setItem(favoritesKey, JSON.stringify([...favorites]))
-  button.setAttribute('aria-pressed', favorites.has(id))
-  document.dispatchEvent(new Event('favoriteschange'))
+  const flatId = button.dataset.flat
+  const saved = favorites.has(flatId)
+  button.disabled = true
+  try {
+    if (isLoggedIn) {
+      if (saved) await api('favorites/' + flatId, 'DELETE')
+      else await api('favorites', 'POST', {flatId})
+    }
+    if (saved) favorites.delete(flatId)
+    else favorites.add(flatId)
+    if (!isLoggedIn) localStorage.setItem('guestFavorites', JSON.stringify([...favorites]))
+    button.setAttribute('aria-pressed', !saved)
+    document.querySelector('#api-error')?.remove()
+    document.dispatchEvent(new Event('favoriteschange'))
+  } catch (error) {
+    showError(error)
+  } finally {
+    button.disabled = false
+  }
 })
 
 function card(flat) {
