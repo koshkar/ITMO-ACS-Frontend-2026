@@ -40,7 +40,10 @@ async function showMessages() {
     function appendMessage(message) {
       const paragraph = document.createElement('p')
       if (message.mine) paragraph.className = 'mine'
-      paragraph.textContent = message.text
+      const author = document.createElement('span')
+      author.className = 'visually-hidden'
+      author.textContent = (message.mine ? 'Вы' : flat.owner) + ': '
+      paragraph.append(author, message.text)
       log.append(paragraph)
       log.scrollTop = log.scrollHeight
     }

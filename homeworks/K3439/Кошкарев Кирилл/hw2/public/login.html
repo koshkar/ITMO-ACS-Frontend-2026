@@ -11,16 +11,18 @@
   <script defer src="js/auth.js"></script>
 </head>
 <body>
-  <header class="masthead"></header>
-  <main>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="masthead" id="top" tabindex="-1"></header>
+  <main id="content" tabindex="-1">
     <a class="crumb" href="index.html">К поиску</a>
     <div class="account">
-      <h1 class="page-title">Вход</h1>
-      <form class="d-grid gap-3" id="account-form">
+      <h1 id="account-title" class="page-title">Вход</h1>
+      <form class="d-grid gap-3" id="account-form" aria-labelledby="account-title">
         <label>Электронная почта<input type="email" name="email" required class="form-control" autocomplete="email"></label>
         <label>Пароль<input type="password" class="form-control" name="password" required minlength="6"
-          autocomplete="current-password" placeholder="Минимум 6 символов"></label>
-        <p class="error m-0" role="alert" hidden></p>
+          autocomplete="current-password" aria-describedby="password-hint"></label>
+        <small id="password-hint">Минимум 6 символов</small>
+        <p class="error m-0" role="alert"></p>
         <button type="submit" class="primary">Войти</button>
       </form>
       <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">

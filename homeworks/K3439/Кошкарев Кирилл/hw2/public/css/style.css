@@ -28,7 +28,7 @@
 :root {
   --paper: #fbf5ed;
   --ink: #141311;
-  --red: #df260b;
+  --red: #cd260e;
   --rule: 1.5px solid var(--ink);
   --margin: clamp(16px, 2.25vw, 40px);
   --serif: Playfair, Georgia, serif;
@@ -47,6 +47,24 @@ body {
   letter-spacing: -.025em;
 }
 main { flex: 1; }
+.skip {
+  position: absolute;
+  top: .5rem;
+  left: var(--margin);
+  z-index: 4;
+  padding: .6em 1em;
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(-150%);
+}
+.skip:focus { transform: none; }
+nav [aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+#history:focus-visible { outline-offset: -3px; }
+.save:focus-visible, .close-photo:focus-visible { box-shadow: 0 0 0 6px white; }
+.layouts [aria-pressed=true] { border-bottom: 2px solid; }
+@media (forced-colors: active) {
+  .primary, .save { border: 1px solid ButtonText; }
+}
 a { color: inherit; text-decoration: none; }
 a:hover, .plain:hover, summary:hover { color: var(--red); }
 button, select, summary { cursor: pointer; }
@@ -129,7 +147,7 @@ nav a { gap: .55em; min-height: 44px; }
 .hero em {
   display: block;
   font-weight: 560;
-  color: #ee2c0c;
+  color: #df260b;
   font-size: 1.06em;
   letter-spacing: -.045em;
 }
@@ -196,7 +214,7 @@ select, .budget summary span {
 .listing-info { padding: .25em .18em 0; }
 .facts { justify-content: space-between; flex-wrap: wrap; column-gap: .35em; }
 .facts strong { font-size: 1.43em; line-height: 1.18; letter-spacing: -.055em; }
-.listing h3, .station { margin: .17em 0 0; font-size: 1em; font-weight: 400; line-height: 1.25; }
+.listing :is(h2, h3), .station { margin: .17em 0 0; font-size: 1em; font-weight: 400; line-height: 1.25; }
 .station { gap: .4em; }
 .station .icon { width: 1em; height: 1em; }
 .save {
@@ -305,7 +323,9 @@ dialog::backdrop { background: #19150fdb; }
   padding: .75rem;
   margin-top: .3em;
 }
-.form-control:focus { border-color: #185aaa; box-shadow: 0 0 0 2px #185aaa40; }
+.form-control:focus { border-color: #185aaa; box-shadow: 0 0 0 2px #185aaa; }
+#password-hint { margin-top: -.6rem; }
+.error:empty { display: none; }
 .error { color: #aa1d0a; }
 .rental { display: grid; grid-template-columns: minmax(100px, 20%) 1fr; gap: 1.5em; padding: 1em 0; border-top: 1px solid; }
 .rental img { width: 100%; }
@@ -338,5 +358,5 @@ dialog::backdrop { background: #19150fdb; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; scroll-behavior: auto !important; }
 }

@@ -11,12 +11,13 @@
   <script defer src="js/flat.js"></script>
 </head>
 <body>
-  <header class="masthead"></header>
-  <main>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="masthead" id="top" tabindex="-1"></header>
+  <main id="content" tabindex="-1">
     <a class="crumb back" href="index.html">К объявлениям</a>
     <div class="row gy-4 gx-lg-5" id="property"></div>
     <dialog aria-label="Просмотр фотографии">
-      <button class="close-photo" aria-label="Закрыть"><img class="icon" src="icons/x-lg.svg" alt=""></button>
+      <button class="close-photo" autofocus aria-label="Закрыть фотографию"><img class="icon" src="icons/x-lg.svg" alt=""></button>
       <img class="enlarged" alt="">
     </dialog>
   </main>

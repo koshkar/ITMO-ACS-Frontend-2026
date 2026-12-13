@@ -11,18 +11,19 @@
   <script defer src="js/messages.js"></script>
 </head>
 <body>
-  <header class="masthead"></header>
-  <main>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="masthead" id="top" tabindex="-1"></header>
+  <main id="content" tabindex="-1">
     <a class="crumb" href="profile.html">Личный кабинет</a>
     <h1 class="page-title">Сообщения</h1>
     <div class="row gx-lg-5 gy-4">
       <aside class="col-md-4" aria-label="Диалоги" id="chats"></aside>
-      <section class="col-md-8" id="conversation" hidden>
+      <section class="col-md-8" id="conversation" aria-labelledby="chat-title" hidden>
         <h2 class="h4"><a id="chat-title"></a></h2>
-        <div id="history" role="log" aria-label="История сообщений"></div>
+        <div id="history" role="log" tabindex="0" aria-label="История сообщений"></div>
         <form class="d-flex gap-2" id="compose">
-          <input class="form-control" aria-label="Текст сообщения" required name="message" maxlength="1000" placeholder="Написать сообщение">
-          <button class="primary" aria-label="Отправить"><img class="icon" src="icons/send.svg" alt=""></button>
+          <input class="form-control" aria-label="Текст сообщения" required name="message" pattern=".*\S.*" maxlength="1000" placeholder="Написать сообщение">
+          <button class="primary" aria-label="Отправить сообщение"><img class="icon" src="icons/send.svg" alt=""></button>
         </form>
         <p class="small mt-2">Учебная переписка сохраняется на сервере.</p>
       </section>

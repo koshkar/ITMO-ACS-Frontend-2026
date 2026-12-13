@@ -16,8 +16,8 @@ loadPage(async () => {
   property.innerHTML = `
     <div class="col-lg-7">
       <div class="gallery">
-        <button class="zoom" aria-label="Увеличить фотографию">
-          <img class="interior" src="images/${flat.id}.webp" alt="${flat.alt}">
+        <button class="zoom" aria-haspopup="dialog" aria-label="Увеличить фотографию" aria-describedby="photo">
+          <img id="photo" class="interior" src="images/${flat.id}.webp" alt="${flat.alt}">
           ${icon('arrows-fullscreen')}
         </button>
         ${favoriteButton(flat)}
@@ -25,7 +25,7 @@ loadPage(async () => {
       ${flat.secondPhoto ? `
         <div class="d-flex align-items-center gap-3 mt-2">
           <button class="step" aria-label="Предыдущая фотография">${icon('chevron-left')}</button>
-          <span id="position" aria-live="polite">1 / 2</span>
+          <span id="position" aria-live="polite" aria-atomic="true">Фото 1 из 2</span>
           <button class="step" aria-label="Следующая фотография">${icon('chevron-right')}</button>
         </div>` : ''}
     </div>
@@ -59,7 +59,7 @@ loadPage(async () => {
       second = !second
       photo.src = 'images/' + flat.id + (second ? '-2' : '') + '.webp'
       photo.alt = second ? flat.secondPhoto : flat.alt
-      document.querySelector('#position').textContent = second ? '2 / 2' : '1 / 2'
+      document.querySelector('#position').textContent = second ? 'Фото 2 из 2' : 'Фото 1 из 2'
     }
   }
 })

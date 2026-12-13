@@ -1,6 +1,12 @@
 const results = document.querySelector('#results')
 const form = document.querySelector('.filters')
 
+const plural = new Intl.PluralRules('ru')
+function listingUnit(count) {
+  const noun = {one: 'объявление', few: 'объявления', many: 'объявлений'}
+  return noun[plural.select(count)]
+}
+
 function showFavorites(flats) {
   const saved = flats.filter(flat => favorites.has(flat.id))
   results.innerHTML = saved.map(card).join('') || `
@@ -15,7 +21,14 @@ loadPage(async () => {
   if (form) initCatalog(flats)
   else {
     showFavorites(flats)
-    document.addEventListener('favoriteschange', () => showFavorites(flats))
+    document.addEventListener('favoriteschange', () => {
+      const buttons = [...results.querySelectorAll('.save')]
+      const index = buttons.indexOf(document.activeElement)
+      showFavorites(flats)
+      const remaining = results.querySelectorAll('.save')
+      const next = remaining[index] || remaining[remaining.length - 1] || results.querySelector('a')
+      next.focus()
+    })
   }
 })
 
@@ -60,7 +73,9 @@ function initCatalog(flats) {
     else if (from) label = 'От ' + from
     else if (to) label = 'До ' + to
     budget.querySelector('span').textContent = label
-    document.querySelector('#matches').textContent = filter().length
+    const count = filter().length
+    document.querySelector('#matches').textContent = count
+    document.querySelector('#matches-unit').textContent = ' ' + listingUnit(count)
   }
 
   function render() {
@@ -70,9 +85,7 @@ function initCatalog(flats) {
     if (sort.value === 'area') sorted.sort((a, b) => b.area - a.area)
 
     const count = sorted.length
-    const noun = {one: 'объявление', few: 'объявления', many: 'объявлений'}
-    document.querySelector('#count').textContent =
-      count + ' ' + noun[new Intl.PluralRules('ru').select(count)]
+    document.querySelector('#count').textContent = count + ' ' + listingUnit(count)
     reset.hidden = !['type', 'place', 'min', 'max'].some(key => params.has(key))
     results.classList.toggle('list', layout === 'list')
     for (const button of layouts) {
@@ -109,18 +122,22 @@ function initCatalog(flats) {
   form.addEventListener('submit', event => {
     event.preventDefault()
     applyFilters()
+    document.querySelector('#count').focus()
   })
   document.querySelector('#clear-price').onclick = () => {
     min.value = max.value = ''
     preview()
   }
   document.querySelector('#done').onclick = () => {
-    if (form.reportValidity()) budget.open = false
+    if (!form.reportValidity()) return
+    budget.open = false
+    budget.querySelector('summary').focus()
   }
   reset.onclick = () => {
     form.reset()
     preview()
     applyFilters()
+    place.focus()
   }
   sort.onchange = render
   for (const button of layouts) {

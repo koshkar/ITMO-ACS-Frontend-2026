@@ -57,7 +57,8 @@ async function loadPage(render) {
   loading.className = 'my-4'
   loading.setAttribute('role', 'status')
   loading.textContent = 'Загрузка…'
-  main.append(loading)
+  main.before(loading)
+  main.setAttribute('aria-busy', 'true')
   main.inert = true
   try {
     await render()
@@ -71,6 +72,7 @@ async function loadPage(render) {
     main.append(retry)
   } finally {
     main.inert = false
+    main.removeAttribute('aria-busy')
     loading.remove()
   }
 }

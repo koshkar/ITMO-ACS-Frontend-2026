@@ -6,7 +6,7 @@ document.querySelector('#switch').search = location.search
 async function signIn(route, data) {
   const submit = form.querySelector('button')
   submit.disabled = demo.disabled = true
-  error.hidden = true
+  error.textContent = ''
   try {
     const {accessToken} = await api(route, 'POST', data)
     sessionStorage.setItem('accessToken', accessToken)
@@ -16,7 +16,6 @@ async function signIn(route, data) {
     localStorage.removeItem('guestFavorites')
     location.replace(nextPage())
   } catch (reason) {
-    error.hidden = false
     error.textContent = reason.message
   } finally {
     submit.disabled = demo.disabled = false

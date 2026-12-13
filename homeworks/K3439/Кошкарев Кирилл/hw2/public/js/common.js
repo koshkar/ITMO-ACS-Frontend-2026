@@ -31,7 +31,6 @@ function nextPage() {
 }
 
 const header = document.querySelector('.masthead')
-header.id = 'top'
 header.innerHTML = `
   <a href="index.html"><img src="images/logo.webp" class="logo" alt="Жилфонд — главная"></a>
   <details class="city">
@@ -46,11 +45,18 @@ header.innerHTML = `
     </a>
   </nav>`
 
-document.addEventListener('click', event => {
-  document.querySelectorAll('details[open]').forEach(item => {
+for (const link of header.querySelectorAll('nav a')) {
+  if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page')
+}
+
+function closePanels(event) {
+  for (const item of document.querySelectorAll('details[open]')) {
     if (!item.contains(event.target)) item.open = false
-  })
-})
+  }
+}
+
+document.addEventListener('focusin', closePanels)
+document.addEventListener('click', closePanels)
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
@@ -70,10 +76,10 @@ function favoriteButton(flat) {
 
 document.addEventListener('click', async event => {
   const button = event.target.closest('.save')
-  if (!button) return
+  if (!button || button.hasAttribute('aria-disabled')) return
   const flatId = button.dataset.flat
   const saved = favorites.has(flatId)
-  button.disabled = true
+  button.setAttribute('aria-disabled', 'true')
   try {
     if (isLoggedIn) {
       if (saved) await api('favorites/' + flatId, 'DELETE')
@@ -88,11 +94,12 @@ document.addEventListener('click', async event => {
   } catch (error) {
     showError(error)
   } finally {
-    button.disabled = false
+    button.removeAttribute('aria-disabled')
   }
 })
 
 function card(flat) {
+  const heading = document.querySelector('#count') ? 'h3' : 'h2'
   return `<article class="listing">
     <a class="listing-link" href="flat.html?id=${flat.id}">
       <div class="photo">
@@ -103,7 +110,7 @@ function card(flat) {
           <strong>${price(flat.price)}/мес.</strong>
           <span>${flat.type} · ${flat.area} м²</span>
         </div>
-        <h3>${flat.address}</h3>
+        <${heading}>${flat.address}</${heading}>
         <p class="station">${icon('train-front')} ${flat.metro}</p>
       </div>
     </a>

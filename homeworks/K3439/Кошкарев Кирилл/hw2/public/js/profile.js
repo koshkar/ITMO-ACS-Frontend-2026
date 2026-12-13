@@ -15,11 +15,11 @@ async function showProfile() {
   function rentalRow(rental) {
     const flat = flats.find(item => item.id === rental.flatId)
     return `<article class="rental">
-      <a href="flat.html?id=${flat.id}"><img src="images/${flat.id}.webp" alt="${flat.alt}"></a>
+      <a href="flat.html?id=${flat.id}" aria-label="Открыть объявление — ${flat.address}"><img src="images/${flat.id}.webp" alt="${flat.alt}"></a>
       <div>
         <h3><a href="flat.html?id=${flat.id}">${flat.address}</a></h3>
         <p>${price(flat.price)}/мес. · ${rental.dates}</p>
-        <a class="plain" href="messages.html?id=${flat.id}">Переписка с владельцем</a>
+        <a class="plain" href="messages.html?id=${flat.id}">Переписка с владельцем<span class="visually-hidden"> — ${flat.address}</span></a>
       </div>
     </article>`
   }
