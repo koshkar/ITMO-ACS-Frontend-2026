@@ -101,3 +101,7 @@ function backLink() {
   }
 }
 backLink()
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload()
+})
