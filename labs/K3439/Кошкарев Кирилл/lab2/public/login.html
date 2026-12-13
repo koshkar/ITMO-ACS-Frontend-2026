@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Жилфонд</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/flats.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+<body>
+  <header class="masthead"></header>
+  <main>
+    <a class="crumb" href="index.html">К поиску</a>
+    <div class="account">
+      <h1 class="page-title">Вход</h1>
+      <form class="d-grid gap-3" id="account-form">
+        <label>Электронная почта<input type="email" name="email" required class="form-control" autocomplete="email"></label>
+        <label>Пароль<input type="password" class="form-control" name="password" required minlength="6"
+          autocomplete="current-password" placeholder="Минимум 6 символов"></label>
+        <p class="error m-0" role="alert" hidden></p>
+        <button type="submit" class="primary">Войти</button>
+      </form>
+      <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+        <a class="plain" id="switch" href="register.html">Зарегистрироваться</a>
+        <button type="button" class="plain" id="demo">Демо-вход</button>
+      </div>
+      <p class="small mt-3">Учебная версия. Данные хранятся в этом браузере. Используйте вымышленные данные и тестовый пароль.</p>
+    </div>
+  </main>
+  <footer class="d-flex justify-content-between">
+    <a href="index.html">Жилфонд</a>
+    <a href="#top">Наверх</a>
+  </footer>
+</body>
+</html>
