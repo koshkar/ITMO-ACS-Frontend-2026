@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Жилфонд</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/profile.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="masthead" id="top" tabindex="-1"></header>
+  <main id="content" tabindex="-1">
+    <a class="crumb" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#arrow-left"></use></svg> К поиску</a>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h1 class="page-title mb-0">Личный кабинет</h1>
+      <button id="leave" class="plain">Выйти <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#box-arrow-right"></use></svg></button>
+    </div>
+    <p id="identity" class="mt-3 text-break"></p>
+    <div class="d-flex gap-4 py-2 ruled">
+      <a href="messages.html" class="plain">Сообщения</a>
+      <a href="favorites.html" class="plain">Избранное</a>
+    </div>
+    <section>
+      <h2 class="section-title">Сейчас в аренде</h2>
+      <div id="active"></div>
+    </section>
+    <section>
+      <h2 class="section-title">История сделок</h2>
+      <div id="past"></div>
+    </section>
+  </main>
+  <footer class="d-flex justify-content-between">
+    <a href="index.html">Жилфонд</a>
+    <a href="#top">Наверх</a>
+  </footer>
+</body>
+</html>
