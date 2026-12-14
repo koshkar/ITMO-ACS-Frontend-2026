@@ -37,6 +37,12 @@ async function showMessages() {
     title.textContent = flat.owner + ' · ' + flat.address
     const log = document.querySelector('#history')
 
+    function updateScrollFocus() {
+      if (log.scrollHeight > log.clientHeight) log.tabIndex = 0
+      else log.removeAttribute('tabindex')
+    }
+    new ResizeObserver(updateScrollFocus).observe(log)
+
     function appendMessage(message) {
       const paragraph = document.createElement('p')
       if (message.mine) paragraph.className = 'mine'
@@ -45,6 +51,7 @@ async function showMessages() {
       author.textContent = (message.mine ? 'Вы' : flat.owner) + ': '
       paragraph.append(author, message.text)
       log.append(paragraph)
+      updateScrollFocus()
       log.scrollTop = log.scrollHeight
     }
 
