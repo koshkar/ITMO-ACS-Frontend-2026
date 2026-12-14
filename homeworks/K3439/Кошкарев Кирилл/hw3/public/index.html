@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Снять квартиру в Петербурге — Жилфонд</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/catalog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="masthead" id="top" tabindex="-1"></header>
+  <main id="content" tabindex="-1">
+    <section class="hero">
+      <h1>Снять квартиру <em>в Петербурге</em></h1>
+    </section>
+    <form class="filters" role="search" aria-label="Поиск жилья">
+      <label>
+        <img class="icon" src="icons/geo-alt.svg" alt="">
+        <span class="dropdown-field">
+          <select name="place" aria-label="Район или метро">
+            <option value="">Район или метро</option>
+          </select>
+        </span>
+      </label>
+      <label>
+        <img class="icon" src="icons/key.svg" alt="">
+        <span class="dropdown-field">
+          <select name="type" aria-label="Тип жилья">
+            <option value="">Тип жилья</option>
+          </select>
+        </span>
+      </label>
+      <details class="budget">
+        <summary><img class="icon" src="icons/coins.svg" alt=""><span>Цена в месяц</span></summary>
+        <div class="paper-panel">
+          <label>От, ₽<input class="form-control" name="min" type="number" min="0" placeholder="0"></label>
+          <label>До, ₽<input class="form-control" name="max" type="number" min="0" placeholder="Без лимита"></label>
+          <button type="button" class="plain" id="clear-price" aria-label="Очистить цену">Очистить</button>
+          <button type="button" class="primary" id="done">Готово</button>
+        </div>
+      </details>
+      <button class="primary" type="submit">Показать <span id="matches"></span><span class="visually-hidden" id="matches-unit"></span>
+        <img class="icon" src="icons/arrow-right.svg" alt="">
+      </button>
+    </form>
+    <div class="toolbar">
+      <h2 id="count" tabindex="-1" aria-live="polite" aria-atomic="true"></h2>
+      <button hidden class="plain" id="reset">Сбросить фильтры</button>
+      <label class="sorting" for="sort">
+        Сортировка
+        <span class="dropdown-field sort-field">
+          <select id="sort">
+            <option value="">По умолчанию</option>
+            <option value="cheap">Сначала дешевле</option>
+            <option value="expensive">Сначала дороже</option>
+            <option value="area">По площади</option>
+          </select>
+        </span>
+      </label>
+      <div class="layouts" role="group" aria-label="Вид каталога">
+        <button data-layout="list" aria-label="Список"><img class="icon" src="icons/list.svg" alt=""></button>
+        <button data-layout="grid" aria-label="Сетка"><img class="icon" src="icons/grid.svg" alt=""></button>
+      </div>
+    </div>
+    <section id="results" class="catalog" aria-label="Объявления"></section>
+  </main>
+  <footer class="d-flex justify-content-between">
+    <a href="index.html">Жилфонд</a>
+    <a href="#top">Наверх</a>
+  </footer>
+</body>
+</html>

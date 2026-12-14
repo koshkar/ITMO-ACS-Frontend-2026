@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Снять квартиру в Петербурге — Жилфонд</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/catalog.js"></script>
+</head>
+<body>
+  <header class="masthead"></header>
+  <main>
+    <section class="hero">
+      <h1>Снять квартиру <em>в Петербурге</em></h1>
+    </section>
+    <form class="filters" aria-label="Поиск жилья">
+      <label>
+        <img class="icon" src="icons/geo-alt.svg" alt="">
+        <select name="place" aria-label="Район или метро">
+          <option value="">Район или метро</option>
+        </select>
+      </label>
+      <label>
+        <img class="icon" src="icons/key.svg" alt="">
+        <select name="type" aria-label="Тип жилья">
+          <option value="">Тип жилья</option>
+        </select>
+      </label>
+      <details class="budget">
+        <summary><img class="icon" src="icons/coins.svg" alt=""><span>Цена в месяц</span></summary>
+        <div class="paper-panel">
+          <label>От, ₽<input class="form-control" name="min" type="number" min="0" placeholder="0"></label>
+          <label>До, ₽<input class="form-control" name="max" type="number" min="0" placeholder="Без лимита"></label>
+          <button type="button" class="plain" id="clear-price">Очистить</button>
+          <button type="button" class="primary" id="done">Готово</button>
+        </div>
+      </details>
+      <button class="primary" type="submit">Показать <span id="matches"></span>
+        <img class="icon" src="icons/arrow-right.svg" alt="">
+      </button>
+    </form>
+    <div class="toolbar">
+      <h2 id="count" aria-live="polite"></h2>
+      <button hidden class="plain" id="reset">Сбросить фильтры</button>
+      <select aria-label="Сортировка" id="sort">
+        <option value="">По умолчанию</option>
+        <option value="cheap">Сначала дешевле</option>
+        <option value="expensive">Сначала дороже</option>
+        <option value="area">По площади</option>
+      </select>
+      <div class="layouts">
+        <button data-layout="list" aria-label="Список"><img class="icon" src="icons/list.svg" alt=""></button>
+        <button data-layout="grid" aria-label="Сетка"><img class="icon" src="icons/grid.svg" alt=""></button>
+      </div>
+    </div>
+    <section id="results" class="catalog" aria-label="Объявления"></section>
+  </main>
+  <footer class="d-flex justify-content-between">
+    <a href="index.html">Жилфонд</a>
+    <a href="#top">Наверх</a>
+  </footer>
+</body>
+</html>

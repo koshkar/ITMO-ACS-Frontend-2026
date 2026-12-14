@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сообщения — Жилфонд</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/messages.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="masthead" id="top" tabindex="-1"></header>
+  <main id="content" tabindex="-1">
+    <a class="crumb" href="profile.html">Личный кабинет</a>
+    <h1 class="page-title">Сообщения</h1>
+    <div class="row gx-lg-5 gy-4">
+      <aside class="col-md-4" aria-label="Диалоги" id="chats"></aside>
+      <section class="col-md-8" id="conversation" aria-labelledby="chat-title" hidden>
+        <h2 class="h4"><a id="chat-title"></a></h2>
+        <div id="history" role="log" aria-label="История сообщений"></div>
+        <label class="small mb-2" for="message">Текст сообщения</label>
+        <form class="d-flex gap-2" id="compose">
+          <input class="form-control" id="message" required name="message" pattern=".*\S.*" maxlength="1000" placeholder="Напишите владельцу">
+          <button class="primary" aria-label="Отправить сообщение"><img class="icon" src="icons/send.svg" alt=""></button>
+        </form>
+        <p class="small mt-2">Учебная переписка сохраняется на сервере.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="d-flex justify-content-between">
+    <a href="index.html">Жилфонд</a>
+    <a href="#top">Наверх</a>
+  </footer>
+</body>
+</html>
