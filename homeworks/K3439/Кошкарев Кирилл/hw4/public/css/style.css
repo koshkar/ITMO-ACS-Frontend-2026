@@ -248,8 +248,16 @@ nav a { gap: .55em; min-height: 44px; }
   gap: 1.25em;
 }
 .toolbar h2 { font-size: 1.5em; margin: 0; font-weight: 650; letter-spacing: -.045em; }
-.sort-field { margin-left: auto; width: auto; }
-.sort-field select { field-sizing: content; max-width: 100%; }
+.sorting {
+  display: flex;
+  align-items: baseline;
+  gap: .75em;
+  margin-left: auto;
+  min-width: 0;
+  font-size: .85em;
+}
+.sort-field { width: auto; }
+.sort-field select { field-sizing: content; max-width: 100%; font-weight: 500; }
 .layouts { border-left: 1px solid; padding-left: 1em; gap: 1.3em; }
 .layouts button { line-height: 1; padding: .16em; }
 .layouts .icon { width: 1.2em; height: 1.2em; }
@@ -330,7 +338,7 @@ nav a { gap: .55em; min-height: 44px; }
   .layouts { gap: .4em; padding-left: .4em; }
   .layouts button { padding: .3em; }
   .layouts .icon { width: 1.1em; height: 1.1em; }
-  .sort-field { max-width: 40%; font-size: .9em; }
+  .sorting { font-size: .9em; }
   .list .facts strong { font-size: 1.1em; }
   .list .listing-link { grid-template-columns: 32% 1fr; }
   .list .photo { height: 100%; width: 100%; aspect-ratio: auto; }
@@ -357,6 +365,8 @@ nav a { gap: .55em; min-height: 44px; }
   .toolbar h2 { font-size: 1.1em; }
   .filters select { padding-right: 1.1em; }
   .budget .paper-panel { width: min(320px, 100vw - 52px); }
+  .sorting { flex-direction: column; gap: .15em; max-width: 39%; }
+  .sort-field { width: 100%; }
   .layouts { gap: .1em; padding-left: .1em; }
 }
 
