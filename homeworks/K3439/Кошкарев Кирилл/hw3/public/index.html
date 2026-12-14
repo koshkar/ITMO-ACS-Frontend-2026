@@ -51,14 +51,17 @@
     <div class="toolbar">
       <h2 id="count" tabindex="-1" aria-live="polite" aria-atomic="true"></h2>
       <button hidden class="plain" id="reset">Сбросить фильтры</button>
-      <span class="dropdown-field sort-field">
-        <select aria-label="Сортировка" id="sort">
-          <option value="">По умолчанию</option>
-          <option value="cheap">Сначала дешевле</option>
-          <option value="expensive">Сначала дороже</option>
-          <option value="area">По площади</option>
-        </select>
-      </span>
+      <label class="sorting" for="sort">
+        Сортировка
+        <span class="dropdown-field sort-field">
+          <select id="sort">
+            <option value="">По умолчанию</option>
+            <option value="cheap">Сначала дешевле</option>
+            <option value="expensive">Сначала дороже</option>
+            <option value="area">По площади</option>
+          </select>
+        </span>
+      </label>
       <div class="layouts" role="group" aria-label="Вид каталога">
         <button data-layout="list" aria-label="Список"><img class="icon" src="icons/list.svg" alt=""></button>
         <button data-layout="grid" aria-label="Сетка"><img class="icon" src="icons/grid.svg" alt=""></button>
