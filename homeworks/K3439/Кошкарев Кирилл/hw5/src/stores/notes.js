@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { notesApi } from '@/api'
+import { notesApi } from '../api/index.js'
 
 export const useNotesStore = defineStore('notes', {
   state: () => ({
