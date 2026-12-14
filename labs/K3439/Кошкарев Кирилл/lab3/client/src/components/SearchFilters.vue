@@ -27,7 +27,10 @@ function options(key) {
 function fill(query) {
   for (const key in filters) filters[key] = query[key] ?? ''
 }
-watch(() => props.query, fill, { immediate: true })
+watch(() => [props.query.place, props.query.type, props.query.min, props.query.max],
+  (values, old) => {
+    if (!old || values.some((value, i) => value !== old[i])) fill(props.query)
+  }, { immediate: true })
 
 function reset() {
   fill({})
@@ -83,7 +86,7 @@ defineExpose({ reset })
         <label>От, ₽<input v-model="filters.min" class="form-control" type="number" min="0" placeholder="0"></label>
         <label>До, ₽<input v-model="filters.max" name="max" class="form-control" type="number" min="0"
                            :aria-invalid="invalid" placeholder="Без лимита"></label>
-        <p v-if="invalid" role="alert" class="error m-0" style="grid-column: 1 / -1">Верхняя граница ниже нижней.</p>
+        <p v-if="invalid" role="alert" class="error m-0">Укажите максимальную цену не ниже минимальной.</p>
         <button type="button" class="plain" aria-label="Очистить цену" @click="filters.min = filters.max = ''">Очистить</button>
         <button type="button" class="primary" @click="validate() && close()">Готово</button>
       </div>

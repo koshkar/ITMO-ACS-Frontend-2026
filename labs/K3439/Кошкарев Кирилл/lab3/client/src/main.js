@@ -23,7 +23,5 @@ http.interceptors.response.use(undefined, error => {
 })
 
 app.use(router)
-account.syncFavorites().catch(() => {
-  account.warning = 'Не удалось загрузить избранное.'
-})
+router.isReady().then(() => account.syncFavorites())
 app.mount('#app')

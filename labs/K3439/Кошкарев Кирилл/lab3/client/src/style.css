@@ -92,6 +92,7 @@ nav [aria-current] { text-decoration: underline; text-underline-offset: .25em; }
 a { color: inherit; text-decoration: none; }
 a:hover, .plain:hover, summary:hover { color: var(--red); }
 button, select, summary { cursor: pointer; }
+button:disabled, button[aria-disabled=true] { cursor: wait; opacity: .7; }
 button, select {
   border: 0;
   background: none;
@@ -239,6 +240,7 @@ nav a { gap: .55em; min-height: 44px; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.budget .error { grid-column: 1 / -1; }
 .budget .paper-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .filters > .primary { gap: .28em; padding: .36em .5em; }
 .toolbar {
@@ -322,7 +324,7 @@ nav a { gap: .55em; min-height: 44px; }
   nav .icon { width: 23px; height: 23px; }
   .theme { margin-left: .25rem; }
   .theme summary::before { width: 20px; height: 20px; }
-  .logo { width: min(100vw - 210px, 180px); }
+  .logo { width: min(100vw - 222px, 160px); }
   .filters { grid-template-columns: 1fr 1fr; gap: 0; }
   .filters > label, .budget summary { padding: .75em .55em; gap: .45em; }
   .filters > label:first-child { padding-left: 0; }

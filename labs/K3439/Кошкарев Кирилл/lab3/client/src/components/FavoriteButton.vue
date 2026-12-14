@@ -9,7 +9,7 @@ const { pending, error, run } = useRequest(() => account.toggle(props.flat.id))
 
 <template>
   <button class="save" type="button" :aria-label="'В избранное — ' + flat.address"
-          :aria-pressed="account.ids.includes(flat.id)" :aria-disabled="pending" @click="run()">
+          :aria-pressed="account.ids.includes(flat.id)" :aria-disabled="pending || account.syncing || Boolean(account.warning)" @click="run()">
     <AppIcon name="heart" /><AppIcon name="heart-fill" />
   </button>
   <p v-if="error" role="alert" class="error">{{ error.message }}</p>

@@ -12,13 +12,20 @@ const props = defineProps({ id: String })
 const router = useRouter()
 const previous = router.options.history.state.back
 const fromList = previous && ['catalog', 'favorites'].includes(router.resolve(previous).name)
+
+function back(event) {
+  if (fromList && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault()
+    router.back()
+  }
+}
 const { data: flat, pending, error, run } = useRequest(() => api.flat(props.id))
 watch(flat, item => { document.title = item.address + ' — Жилфонд' })
 run()
 </script>
 
 <template>
-  <BackLink :to="fromList ? previous : '/'">К объявлениям</BackLink>
+  <BackLink :to="fromList ? previous : '/'" @click.capture="back">К объявлениям</BackLink>
   <LoadState :pending="pending" :error="error" @retry="run()">
     <div class="row gy-4 gx-lg-5">
       <div class="col-lg-7"><PhotoGallery :flat="flat" /></div>

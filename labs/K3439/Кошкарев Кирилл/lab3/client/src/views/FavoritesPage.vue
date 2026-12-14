@@ -27,7 +27,7 @@ watch(saved, async () => {
 <template>
   <BackLink />
   <h1 class="page-title">Избранное</h1>
-  <LoadState :pending="pending" :error="error" @retry="run()">
+  <LoadState :pending="pending || account.syncing" :error="error" @retry="run()">
     <section ref="results" class="catalog" aria-label="Сохранённые объявления">
       <FlatCard v-for="flat in saved" :key="flat.id" :flat="flat" in-favorites />
       <div v-if="!saved.length && !account.warning" class="empty">
